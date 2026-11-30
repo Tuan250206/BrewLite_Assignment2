@@ -29,8 +29,8 @@ export class CreateOrderItemDto {
   @IsArray({
     message: 'topping phải là mảng',
   })
-  @ArrayMaxSize(5, {
-    message: 'Mỗi món chỉ được chọn tối đa 5 topping',
+  @ArrayMaxSize(4, {
+    message: 'Mỗi món chỉ được chọn tối đa 4 loại topping',
   })
   @ArrayUnique({
     message: 'Mỗi topping chỉ được chọn một lần',
