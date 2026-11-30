@@ -127,15 +127,14 @@ class LoyaltyTransaction {
   + DateTime createdAt
 }
 
-Product "1" -right- "0..*" OrderItem : referenced by ▶
-Promotion "0..1" .right.> "0..*" Order : applied to ▶
-Order "1" *-up- "1..*" OrderItem : contains ▼
+Product "1" -right- "0..*" OrderItem
+Promotion "0..1" .right.> "0..*" Order
+Order "1" *-up- "1..*" OrderItem
 Order "1" .right.> OrderStatus : <<use>>\nstatus
-User "1" -right- "0..*" Order : places ▶
-Order "1" .right.> "0..*" Payment : payment attempts ▶
+User "1" -right- "0..*" Order
+Order "1" .right.> "0..*" Payment
 Payment .right.> PaymentMethod : <<use>>\nmethod
 Payment .down.> PaymentStatus : <<use>>\nstatus
-Order "1" -down- "0..*" LoyaltyTransaction : related to ▶
-User "1" -down- "0..*" LoyaltyTransaction : owns ▼
-
+Order "1" -down- "0..*" LoyaltyTransaction
+User "1" -down- "0..*" LoyaltyTransaction
 @enduml
